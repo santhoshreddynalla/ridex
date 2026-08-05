@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚗 RideX — Ride Booking System
 
 A complete web application case study with 5 pages, MySQL database, and full CRUD operations.
