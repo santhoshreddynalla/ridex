@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideX — My Rides</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">RIDE<span>X</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book Ride</a></li>
+      <li><a href="rides.html" class="active">My Rides</a></li>
+      <li><a href="drivers.html">Drivers</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h2>My <span>Rides</span></h2>
+      <p>Track and manage all your bookings</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search by name or location..." oninput="filterRides()"/>
+      <select id="statusFilter" onchange="filterRides()">
+        <option value="">All Statuses</option>
+        <option>Pending</option>
+        <option>Confirmed</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+      </select>
+    </div>
+
+    <div class="rides-grid" id="ridesGrid">
+      <div class="loading">Loading your rides...</div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal" style="display:none">
+    <div class="modal">
+      <h3>Update Ride</h3>
+      <input type="hidden" id="editId"/>
+      <div class="form-group"><label>Pickup Location</label><input type="text" id="editPickup"/></div>
+      <div class="form-group"><label>Drop Location</label><input type="text" id="editDrop"/></div>
+      <div class="form-group"><label>Status</label>
+        <select id="editStatus">
+          <option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="updateRide()">Save Changes</button>
+        <button class="btn-outline" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><p>© 2025 RideX | All rights reserved</p></footer>
+  <script src="js/rides.js"></script>
+</body>
+</html>

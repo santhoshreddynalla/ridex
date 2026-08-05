@@ -1,0 +1,9 @@
+# Database credentials
+api/db.php
+
+# Environment/secrets
+.env
+.env.*
+
+# macOS system files
+.DS_Store

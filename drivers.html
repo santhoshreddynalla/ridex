@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideX — Drivers</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">RIDE<span>X</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book Ride</a></li>
+      <li><a href="rides.html">My Rides</a></li>
+      <li><a href="drivers.html" class="active">Drivers</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h2>Manage <span>Drivers</span></h2>
+      <p>Add, view, and manage registered drivers</p>
+    </div>
+
+    <!-- Add Driver Form -->
+    <div class="form-card">
+      <h3 style="margin-bottom:1.2rem;">Register New Driver</h3>
+      <form id="driverForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Driver Name</label>
+            <input type="text" id="driverName" placeholder="Full name" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="driverPhone" placeholder="+91 XXXXXXXXXX" required/>
+          </div>
+          <div class="form-group">
+            <label>Vehicle Number</label>
+            <input type="text" id="vehicleNo" placeholder="e.g. TS09AB1234" required/>
+          </div>
+          <div class="form-group">
+            <label>Vehicle Type</label>
+            <select id="vehicleType">
+              <option>Economy</option>
+              <option>Premium</option>
+              <option>SUV</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>License Number</label>
+            <input type="text" id="licenseNo" placeholder="DL number" required/>
+          </div>
+          <div class="form-group">
+            <label>Availability</label>
+            <select id="availability">
+              <option value="Available">Available</option>
+              <option value="On Trip">On Trip</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Add Driver</button>
+      </form>
+      <div class="success-banner" id="driverSuccess" style="display:none">✅ Driver registered successfully!</div>
+    </div>
+
+    <!-- Drivers Table -->
+    <div class="section-title">All Drivers</div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Phone</th><th>Vehicle No.</th><th>Type</th><th>License</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="driversBody">
+          <tr><td colspan="8" class="loading">Loading drivers...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal" style="display:none">
+    <div class="modal">
+      <h3>Edit Driver</h3>
+      <input type="hidden" id="editId"/>
+      <div class="form-group"><label>Name</label><input type="text" id="editName"/></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="editPhone"/></div>
+      <div class="form-group"><label>Vehicle Number</label><input type="text" id="editVehicleNo"/></div>
+      <div class="form-group"><label>Availability</label>
+        <select id="editAvailability">
+          <option>Available</option><option>On Trip</option><option>Offline</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="updateDriver()">Update</button>
+        <button class="btn-outline" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><p>© 2025 RideX | All rights reserved</p></footer>
+  <script src="js/drivers.js"></script>
+</body>
+</html>

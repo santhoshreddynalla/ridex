@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideX — Book a Ride</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">RIDE<span>X</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html" class="active">Book Ride</a></li>
+      <li><a href="rides.html">My Rides</a></li>
+      <li><a href="drivers.html">Drivers</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h2>Book a <span>Ride</span></h2>
+      <p>Fill in your details and get matched instantly</p>
+    </div>
+
+    <div class="form-card" id="bookingSection">
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Pickup Location</label>
+            <input type="text" id="pickup" placeholder="Enter pickup address" required/>
+          </div>
+          <div class="form-group">
+            <label>Drop Location</label>
+            <input type="text" id="drop" placeholder="Enter destination" required/>
+          </div>
+          <div class="form-group">
+            <label>Ride Type</label>
+            <select id="rideType">
+              <option value="Economy">Economy — ₹120</option>
+              <option value="Premium">Premium — ₹220</option>
+              <option value="SUV">SUV — ₹350</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Passenger Name</label>
+            <input type="text" id="passengerName" placeholder="Your name" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXXXXXXX" required/>
+          </div>
+          <div class="form-group">
+            <label>Scheduled Date & Time</label>
+            <input type="datetime-local" id="scheduleTime"/>
+          </div>
+        </div>
+        <div class="fare-preview" id="farePreview">
+          Estimated Fare: <strong id="fareAmt">₹120</strong>
+        </div>
+        <button type="submit" class="btn-primary">Confirm Booking</button>
+      </form>
+    </div>
+
+    <div class="success-banner" id="successBanner" style="display:none">
+      ✅ Ride booked successfully! <a href="rides.html">View My Rides →</a>
+    </div>
+
+    <!-- Recent Bookings Table (Read) -->
+    <div class="section-title">Recent Bookings</div>
+    <div class="table-wrapper">
+      <table class="data-table" id="bookingsTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Passenger</th><th>Pickup</th><th>Drop</th><th>Type</th><th>Fare</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsBody">
+          <tr><td colspan="8" class="loading">Loading bookings...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal" style="display:none">
+    <div class="modal">
+      <h3>Edit Booking</h3>
+      <input type="hidden" id="editId"/>
+      <div class="form-group"><label>Pickup</label><input type="text" id="editPickup"/></div>
+      <div class="form-group"><label>Drop</label><input type="text" id="editDrop"/></div>
+      <div class="form-group"><label>Status</label>
+        <select id="editStatus">
+          <option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="updateBooking()">Update</button>
+        <button class="btn-outline" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><p>© 2025 RideX | All rights reserved</p></footer>
+  <script src="js/booking.js"></script>
+</body>
+</html>
